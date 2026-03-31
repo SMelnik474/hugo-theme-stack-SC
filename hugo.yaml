@@ -1,0 +1,103 @@
+baseURL: "https://myHugo.my-site.ru/"
+languageCode: "ru-ru"
+title: "Мой сайт на Hugo"
+defaultContentLanguage: "ru"
+hasCJKLanguage: false
+
+theme: "stack"
+
+params:
+  description: "Персональный сайт на Hugo с темой Stack"
+  author: "Світлана Мельник"
+  authorURL: "https://github.com/SMelnik474"
+  authorEmail: "melnik.svitlan@yandex.ru"
+  
+  # Настройки темы
+  mainSections:
+    - posts
+  
+  # Социальные ссылки
+  social:
+    - identifier: "github"
+      name: "GitHub"
+      url: "https://github.com/SMelnik474"
+    - identifier: "email"
+      name: "Email"
+      url: "mailto:melnik.svitlan@yandex.ru"
+    
+  # Настройки статьи
+  article:
+    license:
+      enabled: true
+      default: "Лицензировано под CC BY-SA 4.0"
+    
+  # Настройки виджетов
+  widgets:
+    left:
+      - name: "about"
+      - name: "categories"
+      - name: "tags"
+    right:
+      - name: "recent"
+      - name: "archives"
+      - name: "social"
+
+menu:
+  main:
+    - identifier: "home"
+      name: "Главная"
+      url: "/"
+      weight: 1
+    - identifier: "posts"
+      name: "Статьи"
+      url: "/posts/"
+      weight: 2
+    - identifier: "categories"
+      name: "Категории"
+      url: "/categories/"
+      weight: 3
+    - identifier: "tags"
+      name: "Теги"
+      url: "/tags/"
+      weight: 4
+    - identifier: "about"
+      name: "О сайте"
+      url: "/about/"
+      weight: 5
+
+# Настройки деплоя в Yandex Cloud Object Storage
+deployment:
+  targets:
+    - name: "production"
+      URL: "s3://<<YOUR_BUCKET_NAME>>?region=ru-central1&s3ForcePathStyle=true"
+      cloudFrontDistributionID: <<YOUR_CLOUDFRONT_DISTRIBUTION_ID>>
+      # Опционально: настройка инвалидации кэша CloudFront
+      # invalidateCloudFront: true
+
+# Настройки для разработки
+build:
+  writeStats: true
+
+# Настройки кэширования
+caches:
+  assets:
+    dir: ":resourceDir/_gen"
+    maxAge: -1
+  images:
+    dir: ":resourceDir/_gen"
+    maxAge: -1
+
+# Настройки вывода
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+  page:
+    - HTML
+  section:
+    - HTML
+    - RSS
+  taxonomy:
+    - HTML
+    - RSS

@@ -1,337 +1,266 @@
-![image](https://user-images.githubusercontent.com/5889006/190859441-141b5f81-8483-40d2-bd96-ebf85616a46d.png)
-
-# Hugo Theme Stack с CI/CD для Yandex Cloud
+# Мой сайт на Hugo с темой Stack
 
 [![SourceCraft CI/CD](https://img.shields.io/badge/SourceCraft-CI%2FCD-blue)](https://sourcecraft.dev)
 [![Hugo](https://img.shields.io/badge/Hugo-0.157.0_extended-ff4088)](https://gohugo.io)
 [![Yandex Cloud](https://img.shields.io/badge/Yandex_Cloud-Object_Storage-orange)](https://cloud.yandex.ru)
 
-<img align="right" width="150" alt="logo" src="https://user-images.githubusercontent.com/5889006/190859553-5b229b4f-c476-4cbd-928f-890f5265ca4c.png">
+**Автор:** Світлана Мельник <melnik.svitlan@yandex.ru>  
+**GitHub:** [SMelnik474](https://github.com/SMelnik474)
 
-Card-style Hugo theme designed for bloggers with automated CI/CD deployment to Yandex Cloud.
+Статический сайт на Hugo с автоматическим деплоем в Yandex Cloud Object Storage через SourceCraft CI/CD.
 
-## 🚀 Быстрый старт
+## 🎯 Особенности проекта
 
-### Для Windows 10/11 (VSCode + Git + PowerShell):
-```powershell
-# 1. Установите необходимое ПО (см. ниже)
-# 2. Скопируйте тестовый контент
-.\setup-test-content.bat
+### ✅ Стабильность и воспроизводимость:
+- **Локальная тема** - тема Stack включена в проект (папка `themes/stack`)
+- **Фиксированные версии** - Hugo 0.157.0 extended, Go 1.25.5
+- **Независимость** - нет внешних зависимостей через git submodules
+- **Воспроизводимые сборки** - одинаковый результат локально и в CI/CD
 
-# 3. Запустите Hugo сервер
-cd demo
-hugo server
+### ✅ Автоматизация:
+- **CI/CD пайплайн** - автоматический деплой при пуше в ветку `main`
+- **Yandex Cloud интеграция** - Object Storage + Lockbox + IAM
+- **Безопасность** - ключи хранятся в Yandex Lockbox
+- **CDN готовность** - домен третьего уровня для Yandex Cloud CDN
 
-# 4. Откройте в браузере
-# http://localhost:1313
-```
-
-### Для Linux/macOS:
-```bash
-# 1. Установите необходимое ПО (см. ниже)
-# 2. Скопируйте тестовый контент
-chmod +x setup-test-content.sh
-./setup-test-content.sh
-
-# 3. Запустите Hugo сервер
-cd demo
-hugo server
-
-# 4. Откройте в браузере
-# http://localhost:1313
-```
-
-## 📦 Установка необходимого ПО
-
-### Требуемые версии (соответствуют CI/CD конфигурации):
-
-| Программа | Версия | Требования |
-|-----------|---------|------------|
-| **Hugo** | 0.157.0 extended | Обязательно extended версия |
-| **Git** | 2.40+ | Для работы с репозиторием |
-| **Go** | 1.25.5 | Для сборки тем (опционально) |
-| **Node.js** | 24.12.0 | Для JavaScript зависимостей |
-| **Dart Sass** | 1.97.1 | Для компиляции SCSS |
-
-### Установка на Windows:
-
-#### 1. Hugo Extended (обязательно!)
-```powershell
-# Способ 1: Через Chocolatey
-choco install hugo-extended -version 0.157.0
-
-# Способ 2: Вручную
-# 1. Скачайте с https://github.com/gohugoio/hugo/releases/tag/v0.157.0
-# 2. Выберите hugo_0.157.0_windows-amd64.zip (extended)
-# 3. Распакуйте и добавьте в PATH
-
-# Проверка установки
-hugo version
-# Должно быть: hugo v0.157.0+extended windows/amd64
-```
-
-#### 2. Git
-```powershell
-# Скачайте с https://git-scm.com/download/win
-# Установите с опцией "Git Bash"
-```
-
-#### 3. Node.js (опционально)
-```powershell
-# Через Chocolatey
-choco install nodejs-lts --version=24.12.0
-
-# Или скачайте с https://nodejs.org/dist/v24.12.0/
-```
-
-#### 4. Go (опционально)
-```powershell
-# Через Chocolatey
-choco install golang --version=1.25.5
-```
-
-### Установка на Linux (Ubuntu/Debian):
-
-```bash
-# 1. Hugo Extended
-wget https://github.com/gohugoio/hugo/releases/download/v0.157.0/hugo_extended_0.157.0_linux-amd64.deb
-sudo dpkg -i hugo_extended_0.157.0_linux-amd64.deb
-
-# 2. Git
-sudo apt-get update
-sudo apt-get install git
-
-# 3. Node.js
-curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# 4. Go
-wget https://go.dev/dl/go1.25.5.linux-amd64.tar.gz
-sudo tar -C /usr/local -xzf go1.25.5.linux-amd64.tar.gz
-echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.bashrc
-source ~/.bashrc
-
-# Проверка
-hugo version
-git --version
-node --version
-go version
-```
-
-### Установка на macOS:
-
-```bash
-# 1. Hugo Extended
-brew install hugo
-
-# Проверьте версию, если не 0.157.0:
-brew uninstall hugo
-brew install https://raw.githubusercontent.com/Homebrew/homebrew-core/685f6b7c3b5b7b2d6b2f64c9324e5e6c8f5a5a5c/Formula/hugo.rb
-
-# 2. Git (уже установлен или через brew)
-# brew install git
-
-# 3. Node.js
-brew install node@24
-
-# 4. Go
-brew install go@1.25
-
-# Проверка
-hugo version
-```
+### ✅ Оптимизация:
+- **Закрытый бакет** - Object Storage закрыт для публичного доступа
+- **CDN через CNAME** - `myHugo.my-site.ru` → Yandex Cloud CDN
+- **Минимизация** - Hugo сборка с флагом `--minify`
+- **Кэширование** - настройки кэширования в конфигурации
 
 ## 📁 Структура проекта
 
 ```
-├── .sourcecraft/           # Конфигурация SourceCraft CI/CD
-│   └── ci.yaml           # Пайплайн деплоя в Yandex Cloud
-├── demo/                  # Демо-сайт Hugo
-│   ├── config/           # Конфигурация Hugo
-│   ├── content/          # Контент сайта
-│   ├── hugo.yaml         # Конфигурация деплоя
-│   └── public/           # Сгенерированный сайт
-├── test-content/         # Тестовый контент для быстрого старта
-├── scripts/              # Вспомогательные скрипты
-├── .gitmodules           # Ссылка на шаблон темы
-├── copy-test-content.sh  # Bash скрипт (Linux/macOS)
-├── Copy-TestContent.ps1  # PowerShell скрипт (Windows)
-├── setup-test-content.*  # Скрипты-обёртки
-├── INSTRUCTIONS.md       # Полные инструкции
-└── QUICK_START.md       # Краткое руководство
+├── .sourcecraft/ci.yaml          # Конфигурация CI/CD пайплайна
+├── content/                      # Контент сайта
+│   ├── posts/                   # Статьи (посты)
+│   └── pages/                   # Страницы
+├── data/                        # Данные сайта
+├── themes/stack/                # Локальная копия темы Stack
+│   ├── archetypes/             # Шаблоны контента
+│   ├── assets/                 # Ресурсы (SCSS, JS)
+│   ├── layouts/                # HTML шаблоны
+│   ├── i18n/                   # Локализация
+│   ├── images/                 # Изображения темы
+│   └── theme.toml              # Метаданные темы
+├── hugo.yaml                    # Основная конфигурация Hugo
+├── .gitignore                   # Игнорируемые файлы
+└── README.md                    # Эта документация
 ```
 
-## ⚙️ CI/CD Пайплайн
+## 🚀 Быстрый старт
 
-### Конфигурация (`.sourcecraft/ci.yaml`):
-- **Триггер**: При пуше в ветку `main`
-- **Проверка**: Hugo 0.157.0 extended
-- **Аутентификация**: Сервисное подключение Yandex Cloud
-- **Секреты**: Yandex Lockbox
-- **Деплой**: Yandex Cloud Object Storage (S3)
+### 1. Установка необходимого ПО
 
-### Этапы:
-1. ✅ Проверка версий зависимостей
-2. 🔐 Аутентификация в Yandex Cloud
-3. 📦 Получение ключей S3 из Lockbox
-4. 🏗️ Сборка статического сайта
-5. 🚀 Загрузка в Object Storage
+#### Hugo 0.157.0 extended (обязательно!):
+```powershell
+# Windows (Chocolatey)
+choco install hugo-extended -version 0.157.0
 
-## 🔧 Настройка для разработки
+# Linux (Ubuntu/Debian)
+wget https://github.com/gohugoio/hugo/releases/download/v0.157.0/hugo_extended_0.157.0_linux-amd64.deb
+sudo dpkg -i hugo_extended_0.157.0_linux-amd64.deb
 
-### 1. Клонирование и настройка:
+# macOS (Homebrew)
+brew install hugo
+# Проверьте версию: hugo version
+# Должно быть: hugo v0.157.0+extended
+```
+
+#### Git (для работы с репозиторием):
+- [Скачать Git](https://git-scm.com/download/)
+
+### 2. Локальная разработка
+
 ```bash
-git clone <репозиторий>
+# Клонирование репозитория
+git clone <ваш-репозиторий>
 cd hugo-theme-stack
 
-# Копирование тестового контента
-# Для Windows:
-.\setup-test-content.bat
-
-# Для Linux/macOS:
-chmod +x setup-test-content.sh
-./setup-test-content.sh
-```
-
-### 2. Локальная разработка:
-```bash
-cd demo
-
 # Запуск сервера разработки
-hugo server -D
+hugo server
 
-# Сборка для production
-hugo --minify
-
-# Создание нового поста
-hugo new post/мой-новый-пост.md
+# Открыть в браузере: http://localhost:1313
 ```
 
-### 3. Структура контента:
+### 3. Создание контента
+
 ```bash
-demo/content/
-├── post/          # Статьи (посты)
-├── page/          # Страницы
-├── categories/    # Категории
-└── _index.md     # Главная страница
+# Новая статья
+hugo new posts/моя-новая-статья.md
+
+# Новая страница
+hugo new pages/о-сайте.md
 ```
 
-## 🚀 Деплой в Yandex Cloud
+## ⚙️ Настройка деплоя в Yandex Cloud
 
-### Предварительные требования:
-1. **Аккаунт Yandex Cloud** с доступом к:
-   - Object Storage
-   - Lockbox
-   - IAM
-2. **Сервисный аккаунт** с ролями:
-   - `storage.editor`
-   - `lockbox.payloadViewer`
-   - `iam.serviceAccounts.user`
-3. **Бакет** в Object Storage
-4. **Секрет** в Lockbox с ключами S3
+### 1. Подготовка Yandex Cloud ресурсов:
 
-### Настройка:
-1. **Обновите конфигурацию** в `demo/hugo.yaml`:
-   ```yaml
-   baseURL: "https://ВАШ_ДОМЕН/"
-   deployment:
-     targets:
-       - name: "production"
-         URL: "s3://ВАШ_БАКЕТ?region=ru-central1"
-   ```
+#### Создание сервисного аккаунта:
+```bash
+yc iam service-account create --name hugo-deploy-sa
+```
 
-2. **Создайте сервисное подключение** в SourceCraft:
-   - Организация → Настройки → Сервисные подключения
-   - Имя: `default-service-connection`
-   - Выберите репозиторий и сервисный аккаунт
+#### Назначение ролей:
+```bash
+# Object Storage
+yc resource-manager folder add-access-binding <folder-id> \
+  --role storage.editor \
+  --subject serviceAccount:<service-account-id>
 
-3. **Запустите деплой**:
-   ```bash
-   git add .
-   git commit -m "Подготовка к деплою"
-   git push origin main
-   ```
+# Lockbox
+yc resource-manager folder add-access-binding <folder-id> \
+  --role lockbox.payloadViewer \
+  --subject serviceAccount:<service-account-id>
 
-## Quickstart (Оригинальная документация темы)
+# IAM (федерация)
+yc resource-manager folder add-access-binding <folder-id> \
+  --role iam.serviceAccounts.user \
+  --subject serviceAccount:<service-account-id>
+```
 
-Use this template: [CaiJimmy/hugo-theme-stack-starter](https://github.com/CaiJimmy/hugo-theme-stack-starter)
+#### Создание бакета Object Storage:
+```bash
+yc storage bucket create \
+  --name my-hugo-bucket \
+  --default-storage-class standard \
+  --max-size 10737418240  # 10 GB
+```
 
-## Demo
+#### Создание секрета в Lockbox:
+```bash
+# Создание ключей доступа
+ACCESS_KEY=$(yc iam access-key create \
+  --service-account-name hugo-deploy-sa \
+  --format json | jq -r .access_key.key_id)
 
-Check [demo.stack.cai.im](https://demo.stack.cai.im)
+SECRET_KEY=$(yc iam access-key create \
+  --service-account-name hugo-deploy-sa \
+  --format json | jq -r .secret)
 
-## Documentation
+# Создание секрета
+yc lockbox secret create \
+  --name hugo-site-credentials \
+  --payload '[{"key": "access_key", "text_value": "'$ACCESS_KEY'"}, {"key": "secret_key", "text_value": "'$SECRET_KEY'"}]' \
+  --labels domain-name=myHugo-my-site-ru
+```
 
-- [English](https://stack.cai.im)
-- [中文](https://stack.cai.im/zh)
+### 2. Настройка домена:
+- Домен: `myHugo.my-site.ru` (третьего уровня)
+- CNAME запись: `myHugo.my-site.ru` → CDN Yandex Cloud
+- В Yandex Cloud: создать CDN ресурс для бакета
+
+### 3. Создание сервисного подключения в SourceCraft:
+1. Организация → Настройки → Сервисные подключения
+2. Создать новое подключение: `default-service-connection`
+3. Выбрать репозиторий: `hugo-theme-stack`
+4. Выбрать каталог и сервисный аккаунт Yandex Cloud
+
+### 4. Обновление конфигурации:
+
+В файле `hugo.yaml` заменить:
+```yaml
+baseURL: "https://myHugo.my-site.ru/"
+
+deployment:
+  targets:
+    - name: "production"
+      URL: "s3://my-hugo-bucket?region=ru-central1&s3ForcePathStyle=true"
+      cloudFrontDistributionID: <<YOUR_CLOUDFRONT_DISTRIBUTION_ID>>
+```
+
+## 🔧 CI/CD Пайплайн
+
+### Триггеры:
+- При пуше в ветку `main`
+- Ручной запуск через SourceCraft
+
+### Этапы:
+1. **Проверка версий** - Hugo 0.157.0 extended
+2. **Аутентификация** - через сервисное подключение Yandex Cloud
+3. **Получение секретов** - ключи S3 из Yandex Lockbox
+4. **Сборка** - Hugo с локальной темой
+5. **Деплой** - в Yandex Cloud Object Storage
+
+### Конфигурация: `.sourcecraft/ci.yaml`
+
+## 📝 Управление контентом
+
+### Структура контента:
+- `content/posts/` - статьи (посты) в формате Markdown
+- `content/pages/` - статические страницы
+- `data/` - YAML/JSON файлы с данными
+
+### Формат файлов контента:
+```markdown
+---
+title: "Заголовок статьи"
+date: 2024-03-31
+description: "Краткое описание"
+tags: ["тег1", "тег2"]
+categories: ["Категория"]
+draft: false
+---
+
+Содержание статьи в Markdown...
+```
+
+### RSS/Atom фиды:
+- Автоматически генерируются Hugo
+- Доступны по адресам:
+  - `/index.xml` (RSS)
+  - `/posts/index.xml` (RSS статей)
+  - `/categories/категория/index.xml` (RSS по категориям)
 
 ## 🐛 Устранение неполадок
 
 ### Проблема: Hugo не extended версия
 ```
-❌ ОШИБКА: Не extended версия Hugo! Требуется extended версия
+❌ ОШИБКА: Не extended версия Hugo!
 ```
 **Решение:** Установите Hugo extended версию 0.157.0
 
-### Проблема: Скрипты не запускаются на Windows
-```
-.\setup-test-content.bat : Не удается загрузить файл...
-```
-**Решение:** Запустите PowerShell от администратора:
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-.\Copy-TestContent.ps1
-```
-
-### Проблема: Отсутствуют зависимости
+### Проблема: Сборка не работает
 ```
 Error: Dart Sass not found
 ```
-**Решение:** Установите Dart Sass 1.97.1 или обновите тему
+**Решение:** Тема использует локальный Sass, проблем быть не должно
 
-### Проблема: CI/CD пайплайн не запускается
+### Проблема: CI/CD не запускается
 **Решение:** Проверьте:
-1. Ветка `main` существует и дефолтная
-2. Сервисное подключение настроено
-3. Секреты в Lockbox созданы
-4. Домен в конфигурации указан правильно
+1. Сервисное подключение создано
+2. Секреты в Lockbox существуют
+3. Домен в конфигурации указан правильно
 
-## 📚 Полезные ссылки
+### Проблема: Деплой не работает
+**Решение:** Проверьте:
+1. Бакет Object Storage существует
+2. Ключи доступа в Lockbox корректны
+3. CDN ресурс в Yandex Cloud настроен
+
+## 📄 Лицензии
+
+- **Тема Hugo Stack**: GPL-3.0 (включена локально)
+- **Конфигурации и скрипты**: MIT
+- **Контент**: Авторские права Світлана Мельник
+
+## 🔗 Полезные ссылки
 
 - [Документация Hugo](https://gohugo.io/documentation/)
 - [Тема Stack](https://stack.cai.im/)
 - [SourceCraft CI/CD](https://sourcecraft.dev/portal/docs/ru/sourcecraft/tutorials/ci-cd-sourcecraft-github-actions)
 - [Yandex Cloud Object Storage](https://cloud.yandex.ru/docs/storage/)
-- [Yandex Lockbox](https://cloud.yandex.ru/docs/lockbox/)
+- [Yandex Cloud CDN](https://cloud.yandex.ru/docs/cdn/)
 
-## Copyright
+## 📞 Контакты
 
-**Licensed under the GNU General Public License v3.0**
-
-Please do not remove the "*Theme Stack designed by Jimmy*" text and link.
-
-If you want to port this theme to another blogging platform, please let me know🙏.
-
-## 📄 Лицензии
-
-- **Тема Hugo Stack**: [GPL-3.0](LICENSE)
-- **Тестовый контент**: Для демонстрационных целей
-- **Конфигурации и скрипты**: MIT-совместимые
-
-## 🤝 Участие в разработке
-
-1. Форкните репозиторий
-2. Создайте ветку для фичи (`git checkout -b feature/amazing-feature`)
-3. Зафиксируйте изменения (`git commit -m 'Add amazing feature'`)
-4. Запушьте ветку (`git push origin feature/amazing-feature`)
-5. Создайте Pull Request
-
-## 📞 Поддержка
-
-- **Проблемы с установкой**: Проверьте версии ПО
-- **Проблемы с CI/CD**: Проверьте конфигурацию в `.sourcecraft/ci.yaml`
-- **Проблемы с деплоем**: Проверьте настройки Yandex Cloud
+**Автор:** Світлана Мельник  
+**Email:** melnik.svitlan@yandex.ru  
+**GitHub:** [SMelnik474](https://github.com/SMelnik474)
 
 ---
 
-**💡 Важно**: Все конфигурации CI/CD используют конкретные версии ПО. Убедитесь, что локальные версии соответствуют указанным в `.sourcecraft/ci.yaml`.
+**💡 Важно:** Все версии зафиксированы для воспроизводимости.  
+При обновлении проверяйте совместимость с локальной темой в `themes/stack/`.

@@ -1,4 +1,47 @@
-public
-resources
-assets/jsconfig.json
+# Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Go
+*.test
+*.out
+
+# Hugo modules
+/go/pkg/
+
+# Временные файлы
+tmp/
+*.tmp
+*.temp
+
+# Логи
+*.log
+
+# Конфигурации с секретами
+config/_default/*.local.*
+*.env
+.env.local
+.env.*.local
+
+# Сгенерированный сайт
+public/
+
+# Hugo build files
 .hugo_build.lock

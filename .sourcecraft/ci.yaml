@@ -28,7 +28,7 @@ workflows:
 
   hugo-deploy:
     env:
-      DOMAIN_NAME: <<YOUR_DOMAIN_NAME>> # Замените на ваше доменное имя (например: my-site.example.com)
+      DOMAIN_NAME: myHugo.my-site.ru # Домен третьего уровня для CDN Yandex Cloud
     tasks:
       - name: hugo-deploy
         cubes:
@@ -72,72 +72,42 @@ workflows:
                 echo "S3_SECRET_ACCESS_KEY=$(yc lockbox payload get --id $SECRET_ID --key secret_key)" >> $SOURCECRAFT_OUTPUT
                 echo "✅ Ключи S3 успешно получены и сохранены"
 
-          # ШАГ 3: Инициализация git submodules с проверкой версии Hugo
-          # Загружает тему Hugo из git submodule
-          # ПРОВЕРКА: Используется Hugo 0.157.0 extended (подтверждено тестом test-hugo-version)
-          - name: init-submodules
+          # ШАГ 3: Сборка Hugo сайта с локальной темой
+          # Тема установлена локально в папке themes/stack
+          # ПРОВЕРКА: Используется Hugo 0.157.0 extended
+          - name: build-hugo-site
             image: docker.io/hugomods/hugo:0.157.0
-            script:
-              - |
-                echo "🔧 Инициализация git submodules..."
-                echo "📋 Проверка версии Hugo перед началом работы..."
-                
-                # Проверяем версию Hugo
-                HUGO_VERSION=$(hugo version)
-                echo "Текущая версия Hugo: $HUGO_VERSION"
-                
-                # Проверяем, что это версия 0.157.0
-                if ! echo "$HUGO_VERSION" | grep -q "0.157.0"; then
-                  echo "❌ ОШИБКА: Неверная версия Hugo! Ожидается 0.157.0"
-                  echo "   Получено: $HUGO_VERSION"
-                  exit 1
-                fi
-                
-                # Проверяем, что это extended версия
-                if ! echo "$HUGO_VERSION" | grep -q "extended"; then
-                  echo "❌ ОШИБКА: Не extended версия Hugo! Требуется extended версия"
-                  echo "   Получено: $HUGO_VERSION"
-                  exit 1
-                fi
-                
-                echo "✅ Версия Hugo 0.157.0 extended подтверждена"
-                
-                # Инициализируем submodules
-                git submodule init
-                git submodule update --recursive
-                echo "✅ Git submodules успешно инициализированы"
-
-          # ШАГ 4: Сборка и развертывание Hugo сайта
-          # Собирает статический сайт и загружает его в Object Storage
-          # ПРОВЕРКА: Дополнительная проверка версии перед сборкой
-          - name: hugo-deploy
-            image: docker.io/hugomods/hugo:0.157.0
-            env:
-              AWS_ACCESS_KEY_ID: ${{ cubes.get-s3-keys.outputs.S3_ACCESS_KEY_ID }}
-              AWS_SECRET_ACCESS_KEY: ${{ cubes.get-s3-keys.outputs.S3_SECRET_ACCESS_KEY }}
             script:
               - |
                 echo "🏗️  Начинаем сборку Hugo сайта..."
                 
-                echo "📋 Финальная проверка версии Hugo..."
+                echo "📋 Проверка версии Hugo..."
                 HUGO_VERSION=$(hugo version)
                 echo "Версия Hugo: $HUGO_VERSION"
                 
                 # Проверяем версию перед сборкой
                 if ! echo "$HUGO_VERSION" | grep -q "0.157.0"; then
-                  echo "❌ КРИТИЧЕСКАЯ ОШИБКА: Неверная версия Hugo при сборке! Ожидается 0.157.0"
+                  echo "❌ КРИТИЧЕСКАЯ ОШИБКА: Неверная версия Hugo! Ожидается 0.157.0"
                   exit 1
                 fi
                 
                 if ! echo "$HUGO_VERSION" | grep -q "extended"; then
-                  echo "❌ КРИТИЧЕСКАЯ ОШИБКА: Не extended версия Hugo при сборке!"
+                  echo "❌ КРИТИЧЕСКАЯ ОШИБКА: Не extended версия Hugo!"
                   exit 1
                 fi
                 
-                echo "✅ Версия Hugo 0.157.0 extended подтверждена перед сборкой"
-
+                echo "✅ Версия Hugo 0.157.0 extended подтверждена"
+                
+                echo "📁 Проверка локальной темы..."
+                if [ ! -d "themes/stack" ]; then
+                  echo "❌ Локальная тема не найдена в themes/stack!"
+                  exit 1
+                fi
+                
+                echo "✅ Локальная тема найдена"
+                
                 echo "📦 Сборка сайта..."
-                hugo build
+                hugo build --minify
 
                 if [ $? -eq 0 ]; then
                   echo "✅ Сборка завершена успешно"
@@ -146,12 +116,35 @@ workflows:
                   exit 1
                 fi
 
-                echo "🚀 Развертывание в production..."
+          # ШАГ 4: Развертывание в Yandex Cloud Object Storage
+          # Деплой через hugo deploy с конфигурацией из hugo.yaml
+          - name: deploy-to-yandex-cloud
+            image: docker.io/hugomods/hugo:0.157.0
+            env:
+              AWS_ACCESS_KEY_ID: ${{ cubes.get-s3-keys.outputs.S3_ACCESS_KEY_ID }}
+              AWS_SECRET_ACCESS_KEY: ${{ cubes.get-s3-keys.outputs.S3_SECRET_ACCESS_KEY }}
+            script:
+              - |
+                echo "🚀 Развертывание в Yandex Cloud Object Storage..."
+                
+                echo "🔧 Проверка конфигурации деплоя..."
+                if [ ! -f "hugo.yaml" ]; then
+                  echo "❌ Файл конфигурации hugo.yaml не найден!"
+                  exit 1
+                fi
+                
+                echo "✅ Конфигурация найдена"
+                
+                echo "🌐 Деплой сайта..."
                 hugo deploy --target production
 
                 if [ $? -eq 0 ]; then
                   echo "🎉 Развертывание завершено успешно!"
-                  echo "🌐 Сайт доступен по адресу: https://$DOMAIN_NAME"
+                  echo "📊 Статистика:"
+                  echo "  - Домен: https://$DOMAIN_NAME"
+                  echo "  - Бакет: закрыт публично"
+                  echo "  - CDN: через Yandex Cloud CDN"
+                  echo "  - Тема: локальная (themes/stack)"
                 else
                   echo "❌ Ошибка при развертывании"
                   exit 1
