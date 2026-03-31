@@ -1,0 +1,49 @@
+# Метаданные тестового сайта
+name: "Тестовый сайт Hugo"
+description: "Демонстрационный сайт для тестирования Hugo и CI/CD"
+version: "1.0.0"
+created: "2024-01-01"
+updated: "2024-01-31"
+
+author:
+  name: "Тестовая команда"
+  email: "test@example.com"
+  url: "https://example.com"
+
+technologies:
+  - name: "Hugo"
+    version: "0.157.0"
+    description: "Генератор статических сайтов"
+    
+  - name: "Тема Stack"
+    version: "v3"
+    description: "Карточная тема для блогов"
+    
+  - name: "SourceCraft CI"
+    description: "Платформа CI/CD"
+    
+  - name: "Yandex Cloud"
+    services:
+      - "Object Storage"
+      - "Lockbox"
+      - "IAM"
+    description: "Облачная инфраструктура"
+
+features:
+  - "Автоматический деплой"
+  - "Статическая генерация"
+  - "S3-хостинг"
+  - "Безопасное хранение секретов"
+  - "CI/CD пайплайн"
+
+statistics:
+  posts: 3
+  pages: 1
+  categories: 3
+  tags: 10
+  languages: 1
+
+license:
+  theme: "GPL-3.0"
+  content: "CC BY-SA 4.0"
+  code: "MIT"

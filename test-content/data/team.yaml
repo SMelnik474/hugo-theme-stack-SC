@@ -1,0 +1,60 @@
+# Информация о команде проекта
+members:
+  - id: "user1"
+    name: "Алексей Петров"
+    role: "Разработчик"
+    bio: "Full-stack разработчик с опытом работы с Hugo и облачными технологиями."
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alexey"
+    links:
+      - platform: "GitHub"
+        url: "https://github.com/user1"
+      - platform: "Twitter"
+        url: "https://twitter.com/user1"
+    
+  - id: "user2"
+    name: "Мария Сидорова"
+    role: "DevOps инженер"
+    bio: "Специалист по CI/CD и облачной инфраструктуре. Настроила пайплайн деплоя."
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Maria"
+    links:
+      - platform: "GitHub"
+        url: "https://github.com/user2"
+      - platform: "LinkedIn"
+        url: "https://linkedin.com/in/user2"
+    
+  - id: "user3"
+    name: "Иван Кузнецов"
+    role: "Технический писатель"
+    bio: "Создаёт документацию и тестовый контент для демонстрации возможностей платформы."
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ivan"
+    links:
+      - platform: "GitHub"
+        url: "https://github.com/user3"
+      - platform: "Blog"
+        url: "https://blog.example.com"
+
+roles:
+  - name: "Разработчик"
+    description: "Разработка функциональности сайта и интеграция с внешними сервисами"
+    
+  - name: "DevOps инженер"
+    description: "Настройка CI/CD пайплайна, инфраструктуры и мониторинга"
+    
+  - name: "Технический писатель"
+    description: "Создание документации, тестового контента и руководств"
+    
+  - name: "Тестировщик"
+    description: "Тестирование функциональности и производительности"
+
+contributions:
+  - type: "Код"
+    description: "Разработка конфигураций и скриптов"
+    
+  - type: "Инфраструктура"
+    description: "Настройка облачных сервисов и CI/CD"
+    
+  - type: "Документация"
+    description: "Создание руководств и тестового контента"
+    
+  - type: "Тестирование"
+    description: "Проверка работы всех компонентов системы"

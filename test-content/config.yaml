@@ -1,0 +1,101 @@
+# Конфигурация тестового сайта Hugo
+baseURL: "https://test.example.com/"
+languageCode: "ru-ru"
+title: "Тестовый сайт Hugo"
+defaultContentLanguage: "ru"
+hasCJKLanguage: false
+
+theme: "stack"
+
+params:
+  description: "Демонстрационный сайт для тестирования Hugo и CI/CD"
+  author: "Тестовая команда"
+  
+  # Настройки темы
+  mainSections:
+    - post
+  
+  # Социальные ссылки (тестовые)
+  social:
+    - identifier: "github"
+      name: "GitHub"
+      url: "https://github.com/test"
+    - identifier: "twitter"
+      name: "Twitter"
+      url: "https://twitter.com/test"
+    
+  # Настройки статьи
+  article:
+    license:
+      enabled: true
+      default: "Лицензировано под CC BY-SA 4.0"
+    
+  # Настройки виджетов
+  widgets:
+    left:
+      - name: "about"
+      - name: "categories"
+      - name: "tags"
+    right:
+      - name: "recent"
+      - name: "archives"
+      - name: "social"
+
+menu:
+  main:
+    - identifier: "home"
+      name: "Главная"
+      url: "/"
+      weight: 1
+    - identifier: "posts"
+      name: "Статьи"
+      url: "/post/"
+      weight: 2
+    - identifier: "categories"
+      name: "Категории"
+      url: "/categories/"
+      weight: 3
+    - identifier: "tags"
+      name: "Теги"
+      url: "/tags/"
+      weight: 4
+    - identifier: "about"
+      name: "О сайте"
+      url: "/about/"
+      weight: 5
+
+# Настройки деплоя (тестовые)
+deployment:
+  targets:
+    - name: "test"
+      URL: "s3://test-hugo-bucket?region=ru-central1"
+      cloudFrontDistributionID: "TEST123"
+      invalidateCloudFront: false
+
+# Настройки для разработки
+build:
+  writeStats: true
+
+# Настройки кэширования
+caches:
+  assets:
+    dir: ":resourceDir/_gen"
+    maxAge: -1
+  images:
+    dir: ":resourceDir/_gen"
+    maxAge: -1
+
+# Настройки вывода
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+  page:
+    - HTML
+  section:
+    - HTML
+    - RSS
+  taxonomy:
+    - HTML
+    - RSS
