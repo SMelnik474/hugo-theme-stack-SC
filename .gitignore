@@ -45,3 +45,13 @@ public/
 
 # Hugo build files
 .hugo_build.lock
+
+# Временные файлы Hugo
+hugo_stats.json
+
+# Архив и распакованная версия
+hugo-theme-stack-starter-master/
+hugo/
+
+# Пустая тема (не нужно коммитить пустую папку)
+theme/stack/
