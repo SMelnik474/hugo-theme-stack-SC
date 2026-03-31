@@ -1,0 +1,29 @@
+baseURL: "https://<<YOUR_DOMAIN_NAME>>/"
+languageCode: "en-us"
+title: "Hugo Theme Stack"
+defaultContentLanguage: "en"
+hasCJKLanguage: false
+
+module:
+  imports:
+    - path: "github.com/CaiJimmy/hugo-theme-stack/v3"
+
+pagination:
+  pagerSize: 5
+
+permalinks:
+  post: "/p/:slug/"
+  page: "/:slug/"
+
+services:
+  disqus:
+    shortname: "hugo-theme-stack"
+
+# Конфигурация деплоя
+deployment:
+  targets:
+    - name: "production"
+      URL: "s3://<<YOUR_BUCKET_NAME>>?region=ru-central1&s3ForcePathStyle=true"
+      cloudFrontDistributionID: <<YOUR_CLOUDFRONT_DISTRIBUTION_ID>>
+      # Опционально: настройка инвалидации кэша CloudFront
+      # invalidateCloudFront: true
